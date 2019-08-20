@@ -9,9 +9,9 @@ liboqs can be configured at compile-time to use any of its algorithms as the "de
 
 1. Follow instructions [here](https://github.com/open-quantum-safe/liboqs/wiki/oqsdefault) to compile liboqs with your preferred default algorithms.
 
-2. Recompile OpenSSH against the newly built liboqs as in the Quickstart section [here](https://github.com/open-quantum-safe/openssh-portable/blob/OQS-master/README.md)
+2. Recompile OpenSSH against the newly built liboqs as in the Quickstart section [here](https://github.com/open-quantum-safe/openssh-portable#quickstart)
 
-3. Taking `oqsdefault` to be the `<KEX>` and `<SIG>`, follow the instructions [here](https://github.com/open-quantum-safe/openssh-portable/blob/OQS-master/README.md).
+3. Taking `oqsdefault` to be the `<KEX>` and `<SIG>`, follow the instructions [here](https://github.com/open-quantum-safe/openssh-portable#running-oqs-openssh).
 
 ## Code Generation
 
