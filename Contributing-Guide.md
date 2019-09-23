@@ -1,5 +1,3 @@
-# Contributing to OQS-OpenSSH
-
 ## Adding a key exchange/authentication algorithm
 
 We use a templating system to generate code that adds support for quantum-safe algorithms in OpenSSH. Adding a new algorithm, whether it be key-exchange or authentication, from liboqs means simply adding algorithm metadata to `oqs-template/generate.yml` (following the conventions established therein), then running `python3 oqs-template/generate.py`.
