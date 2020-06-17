@@ -1,4 +1,4 @@
-If an algorithm is provided by liboqs but has not been listed as being supported by OQS-OpenSSH, it can still be used through either one of the two following methods:
+If an algorithm is provided by liboqs but has not been listed as being supported by OQS-OpenSSH it can still be used through either one of the two following methods:
 
 - [oqsdefault](#oqsdefault)
 - [Code Generation](#code-generation)
@@ -15,9 +15,10 @@ liboqs can be configured at compile-time to use any of its algorithms as the "de
 
 ## Code Generation
 
-The `oqs-template` folder contains a mechanism by which the code to add a new key-exchange or digital signature algorithm is automatically generated and inserted at the appropriate locations in the OpenSSH code base. If support for a new algorithm is required, it can be added as follows:
+The `oqs-template` folder contains a mechanism by which the code to add a new key-exchange or digital signature algorithm is automatically generated and inserted at the appropriate locations in the OpenSSH code base.
 
-1. Add the algorithm to `oqs-template/generate.yml`, following the conventions by which the other algorithms have been specified.
+1. a) If support for a new algorithm/variant is required, add the algorithm to `oqs-template/generate.yml`, following the conventions by which the other algorithms have been specified.
+   b) If a signature algorithm variant that is disabled by default is to be enabled, all signature have an `enable` key in `oqs-template/generate.yml`. To enable the variant, simply change the `enable` value of that variant from `false` to `true`, keeping in mind that at most 64 variants can be enabled at a time.
 
 2. From the project root directory, run `python3 oqs-template/generate.py`, and re-build the fork.
 
