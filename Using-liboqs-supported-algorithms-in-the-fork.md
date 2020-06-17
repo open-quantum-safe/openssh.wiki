@@ -19,7 +19,7 @@ The `oqs-template` folder contains a mechanism by which the code to add a new ke
 
 1. 
    - If support for a new algorithm/variant is required, add the algorithm to `oqs-template/generate.yml`, following the conventions by which the other algorithms have been specified.
-   - If a signature algorithm variant that is disabled by default is to be enabled, all signature have an `enable` key in `oqs-template/generate.yml`. To enable the variant, simply change the `enable` value of that variant from `false` to `true`, keeping in mind that at most 64 variants can be enabled at a time.
+   - If a signature algorithm variant that is disabled by default is to be enabled, simply change the `enable` value of that variant in `oqs-template/generate.yml` from `false` to `true`, keeping in mind that at most 64 variants can be enabled at a time.
 
 2. From the project root directory, run `python3 oqs-template/generate.py`, and re-build the fork.
 
