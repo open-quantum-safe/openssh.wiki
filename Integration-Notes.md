@@ -1,6 +1,6 @@
 = = = **WORK IN PROGRESS** = = =
 
-This page describes how we integrated post-quantum cryptography (PQC) into the SSH2 protocol, and in particular, in the OpenSSH implementation.
+This page describes how we integrated post-quantum cryptography (PQC) into the SSH2 protocol, and in particular, in the OpenSSH implementation. Note that further implementation notes can be found by grepping for "OQS note" in the code base.
 
 # Key exchange
 
@@ -23,3 +23,13 @@ The OpenSSH signature code is called sequentially: the classical handling is per
 * classical_sig: the classical signature of length classical_sig_len
 * pq_sig_len: 4 bytes encoding the size of the post-quantum signature
 * pq_sig: the post-quantum signature of length pq_sig_len
+
+# Implementation Limits
+
+In order to support algorithms with large key/signature sizes, such as Rainbow, Picnic, or McEliece, we had to increase various limits throughout the code:
+
+- `msg.c`: We increased the maximum value of `msg_len` in `ssh_msg_recv` from `256 * 1024` to `65536 * 1024`.
+- `sshkey.h`: We increased `SSH_KEY_MAX_SIGN_DATA_SIZE` from `(1 << 20)` to `(1 << 25)`.
+- `packet.c`: We increased `PACKET_MAX_SIZE` from `256 * 1024` to `2048 * 1024`.
+- `authfile.c`: We increased `MAX_KEY_FILE_SIZE` from `1024 * 1024` to `67108864`
+- `monitor_wrap.c`: We increased the maximum value of `msg_len` in `mm_request_receive` from `256 * 1024` to `65536 * 1024`. 
