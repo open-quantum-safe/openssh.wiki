@@ -12,4 +12,4 @@ See the README.md files of [liboqs](https://github.com/open-quantum-safe/liboqs/
 
 ## Integration tests
 
-Integration tests are available under the `oqs_test` directory; see the corresponding [README.md](https://github.com/open-quantum-safe/openssh-portable/blob/OQS-master/oqs_test/README.md) for details on how to run the tests locally.
+Integration tests are available under the `oqs-test` directory; see the corresponding [README.md](https://github.com/open-quantum-safe/openssh-portable/blob/OQS-master/oqs_test/README.md) for details on how to run the tests locally.
