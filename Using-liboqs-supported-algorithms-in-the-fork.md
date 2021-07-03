@@ -1,17 +1,4 @@
-If an algorithm is provided by liboqs but has not been listed as being supported by OQS-OpenSSH it can still be used through either one of the two following methods:
-
-- [oqsdefault](#oqsdefault)
-- [Code Generation](#code-generation)
-
-## oqsdefault
-
-liboqs can be configured at compile-time to use any of its algorithms as the "default" algorithm.  If OpenSSH is told to use `oqsdefault`, then it will use whichever KEM or signature algorithm was set as the default in liboqs at compile time.
-
-1. Follow instructions [here](https://github.com/open-quantum-safe/liboqs/wiki/oqsdefault) to compile liboqs with your preferred default algorithms.
-
-2. Recompile OpenSSH against the newly built liboqs as in the Quickstart section [here](https://github.com/open-quantum-safe/openssh-portable#quickstart)
-
-3. Taking `oqsdefault` to be the `<KEX>` and `<SIG>`, follow the instructions [here](https://github.com/open-quantum-safe/openssh-portable#running-oqs-openssh).
+If an algorithm is provided by liboqs but has not been listed as being supported by OQS-OpenSSH it can still be used/activated via the mechanism documented below.
 
 ## Code Generation
 
